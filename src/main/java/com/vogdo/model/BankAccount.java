@@ -1,6 +1,6 @@
 package com.vogdo.model;
 
-public class BankAccount {
+public class BankAccount implements Cloneable {
     private Long accountId;
     private double balance;
     private String currency;
@@ -96,5 +96,10 @@ public class BankAccount {
         public BankAccount build() {
             return this.bankAccount;
         }
+    }
+
+    @Override
+    public BankAccount clone() throws CloneNotSupportedException {
+        return (BankAccount) super.clone();
     }
 }

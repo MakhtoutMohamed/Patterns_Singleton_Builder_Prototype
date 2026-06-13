@@ -27,7 +27,10 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     @Override
     public BankAccount save(BankAccount bankAccount) {
-        Long accountId=++accountsCount;
+        Long accountId;
+        synchronized (this){
+            accountId =++accountsCount;
+        }
         bankAccount.setAccountId(accountId);
         bankAccountMap.put(accountId, bankAccount);
         return bankAccount;
@@ -73,6 +76,11 @@ public class AccountRepositoryImpl implements AccountRepository {
                     .build();
             save(account);
         }
+        System.out.println("++++++++++++++++++++++++++++++++");
+        System.out.println(Thread.currentThread().getName());
+        System.out.println("Account count is: "+accountsCount);
+        System.out.println("Size is: "+bankAccountMap.values().size());
+        System.out.println("++++++++++++++++++++++++++++++++");
     }
     public static AccountRepositoryImpl getInstance(){
         return accountRepository;
